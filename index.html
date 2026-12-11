@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <!-- Разработка сайта: Игорь Казаков | Портфолио: https://web-dev-02.github.io/site/ | Telegram: @igor_k95 -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <title>StrToner — Автокомплекс: тонировка, бронирование, детейлинг в Стерлитамаке</title>
+  <meta name="description" content="Тонирование стёкол, защита кузова полиуретаном и детейлинг в StrToner. Цены, расчёт стоимости и запись на Элеваторную, 90 в Стерлитамаке.">
+  <link rel="icon" href="./logo.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/utilities.min.css">
+  <style>
+    :root{color-scheme:dark;--bg:#090a0d;--panel:#111318;--ink:#f8fafc;--soft:#cbd5e1;--muted:#a9adb8;--line:#ffffff22;--red:#dc2626;--bright:#ff4548;--gold:#f59e0b;--wrap:1380px;--gutter:clamp(20px,4.6vw,80px);--header:108px}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 18px);background:var(--bg)}
+    body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.6 Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+    body.modal-open{overflow:hidden}
+    h1,h2,h3,h4,p,figure,blockquote,fieldset,ul,dl,dd{margin:0}
+    button,input,select,textarea{font:inherit}
+    button,a{touch-action:manipulation}
+    button{color:inherit;cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    button{background:none;border:0;padding:0}
+    img{display:block;max-width:100%}
+    [hidden]{display:none!important}
+    :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+    ::selection{background:#9e252c;color:white}
+    .wrap{width:min(100%,var(--wrap));margin-inline:auto;padding-inline:var(--gutter)}
+    .icon{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .symbols{width:0;height:0;position:absolute;overflow:hidden}
+    .sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .skip:focus{position:fixed;top:.5rem;left:.5rem;z-index:90;background:#fff;color:#111;padding:.7rem 1rem}
+    .site-head{position:sticky;top:0;z-index:20;background:#0c0d10f5;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .utility{border-bottom:1px solid #ffffff0f;color:#c5c6cd;font-size:.76rem}
+    .utility .wrap,.navrow,.utility-item,.brand,.head-actions,.navlinks,.btn,.photo-tag,.contact-line,.actions,.price-end,.head-meta{display:flex;align-items:center}
+    .utility .wrap{min-height:31px;gap:24px}
+    .utility-item{gap:7px}.utility-item .icon{color:#a6a8b2}.utility .award{margin-left:auto;color:#eabe6a}
+    .navrow{min-height:74px;gap:clamp(13px,1.8vw,29px);justify-content:space-between}
+    .brand{gap:10px;flex-shrink:0;line-height:1.2}
+    .brand img,.modal-logo{height:44px;width:44px;object-fit:contain;border-radius:50%;background:#000}
+    .brand strong{display:block;font-size:1.36rem;font-weight:800;letter-spacing:-.055em}
+    .brand small{display:block;font-size:.72rem;color:var(--muted);margin-top:3px}
+    .navlinks{gap:clamp(12px,1.25vw,23px);font-size:.8rem;font-weight:700}
+    .navlinks a:hover,.menu-panel a:hover,footer a:hover,.text-link:hover{color:#ffb348}
+    .head-actions{gap:16px;flex-shrink:0}
+    .head-phone{font-size:.9rem;font-weight:800;white-space:nowrap}
+    .btn{min-height:48px;display:inline-flex;justify-content:center;gap:9px;padding:11px 18px;border:1px solid transparent;border-radius:7px;font-size:.875rem;line-height:1.3;font-weight:800;text-align:center;transition:background .18s,border-color .18s,transform .18s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--red);color:white;border-color:#f64242}
+    .btn-primary:hover{background:#be2026}
+    .btn-outline{background:#ffffff05;border-color:#ffffff36;color:var(--ink)}
+    .btn-outline:hover,.glass:hover{border-color:#f59e0b66}
+    .btn-head{min-height:39px;padding:8px 15px}
+    .menu-toggle,.icon-btn{width:42px;height:42px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:7px;background:#1a1b20}
+    .menu-toggle,.menu-panel{display:none}
+    .hero{position:relative;isolation:isolate;border-bottom:1px solid var(--line);overflow:hidden;background:radial-gradient(ellipse at 75% 22%,#5423282b,transparent 58%),linear-gradient(115deg,#101115,#0b0c0f 65%)}
+    .hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(105deg,transparent 7%,#000 85%);pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:clamp(28px,4vw,70px);padding-block:clamp(38px,4.3vw,72px)}
+    .eyebrow{display:flex;gap:11px;align-items:center;font-size:.745rem;line-height:1.4;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#b9bbc4}
+    .races{display:inline-block;width:29px;height:11px;flex:none;background:repeating-linear-gradient(90deg,var(--red) 0 6px,transparent 6px 10px);transform:skewX(-22deg)}
+    h1{font-size:clamp(2.85rem,4.15vw,4.2rem);line-height:1.015;letter-spacing:-.059em;font-weight:800;margin:20px 0 0}
+    h1 .line{display:block}h1 .line:first-of-type::first-letter{text-transform:uppercase}
+    .hot{color:var(--bright);font-style:italic}
+    .place{display:block;margin-top:12px;font-size:clamp(1.05rem,1.45vw,1.43rem);line-height:1.25;font-weight:600;letter-spacing:-.033em}
+    .intro{color:#bfc3cc;margin-top:18px;max-width:64ch;font-size:clamp(.94rem,1.09vw,1.04rem);line-height:1.65}
+    .actions{gap:10px;flex-wrap:wrap;margin-top:24px}
+    .hero-figure{position:relative;margin:0;padding:5px;border:1px solid #ffffff29;background:#1d1d21;border-radius:13px;box-shadow:0 20px 45px #0005}
+    .hero-figure::before,.hero-figure::after{content:"";position:absolute;z-index:1;pointer-events:none;width:38px;height:38px}
+    .hero-figure::before{top:-1px;left:-1px;border-top:2px solid #fb4648;border-left:2px solid #fb4648;border-radius:13px 0 0 0}
+    .hero-figure::after{bottom:-1px;right:-1px;border-bottom:2px solid #fb4648;border-right:2px solid #fb4648;border-radius:0 0 13px 0}
+    .hero-photo{position:relative;isolation:isolate;overflow:hidden;border-radius:8px;background:#202227;aspect-ratio:1.32}
+    .hero-photo>img{width:100%;height:100%;object-fit:cover;object-position:49% 54%}
+    .hero-photo::after,.showcase::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07080cf2,transparent 40%);pointer-events:none}
+    .photo-tag,.enlarge{position:absolute;z-index:1;top:14px;border:1px solid #ffffff45;background:#111318d9;color:white;backdrop-filter:blur(9px);border-radius:5px}
+    .photo-tag{left:14px;gap:7px;padding:5px 9px;font-size:.73rem;font-weight:700}
+    .enlarge{right:14px;width:36px;height:36px;display:grid;place-items:center}.enlarge:hover{background:#22252a}
+    .hero-cap{position:absolute;z-index:1;bottom:23px;left:23px;right:17px;border-left:3px solid var(--red);padding-left:12px;color:#fff;text-shadow:0 1px 5px #000}
+    .hero-cap strong,.hero-cap span{display:block}.hero-cap strong{font-size:clamp(1rem,1.5vw,1.4rem);font-weight:800;line-height:1.3;letter-spacing:-.035em}.hero-cap span{font-size:.83rem;color:#edeef1;margin-top:5px}
+    .trust{background:#111216;border-bottom:1px solid var(--line)}
+    .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);padding-block:23px}
+    .trust-item{display:flex;align-items:center;gap:13px;padding:0 18px;border-left:1px solid var(--line)}
+    .trust-item:first-child{padding-left:0;border-left:0}.trust-item:last-child{padding-right:0}
+    .trust-icon,.feature-icon{color:var(--gold);width:38px;height:38px;display:inline-grid;place-items:center;flex:none;border-radius:8px;background:#f59e0b0d;border:1px solid #f59e0b33}
+    .trust-icon.red{color:#fc6565;background:#dc262610;border-color:#dc26263d}
+    .trust-item strong,.trust-item small{display:block}.trust-item strong{font-size:.88rem;font-weight:800}.trust-item small{font-size:.76rem;color:var(--muted);margin-top:2px}
+    .section{padding-block:clamp(54px,6.3vw,92px);border-bottom:1px solid var(--line)}
+    .section.alt{background:var(--panel)}.section-head{margin-bottom:26px}
+    h2{font-size:clamp(2rem,3.2vw,3.05rem);font-weight:800;line-height:1.12;letter-spacing:-.055em}
+    h3{font-size:1.35rem;line-height:1.28;letter-spacing:-.032em;font-weight:800}
+    .section-head h2::before{content:"";display:inline-block;width:7px;height:.73em;background:var(--red);transform:skewX(-16deg);margin-right:.34em}
+    .section-head p,.muted{color:var(--muted)}.section-head p{margin-top:11px;max-width:78ch}
+    .showcases,.packs,.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .showcase{position:relative;isolation:isolate;overflow:hidden;min-height:176px;aspect-ratio:2.28;background:#202227;border:1px solid var(--line);border-radius:10px;text-align:left}
+    .showcase img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .35s}
+    .showcase:hover img{transform:scale(1.035)}.showcase::after{background:linear-gradient(0deg,#050609f5,transparent 85%)}
+    .tile-label{display:block;position:absolute;z-index:1;bottom:15px;left:18px;right:15px}.tile-label strong,.tile-label small{display:block}
+    .tile-label strong{font-size:1.22rem;letter-spacing:-.035em}.tile-label small{font-size:.78rem;color:#dedfe6;margin-top:2px}
+    .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:27px 0 17px}
+    .tab,.add{font-size:.84rem;font-weight:700;border-radius:6px;border:1px solid var(--line);padding:9px 13px;background:#15161b}
+    .tab:hover,.add:hover{border-color:#f59e0b66}.tab[aria-selected=true]{background:#922329;border-color:#e5484d;color:white}
+    .catalog-group{border:1px solid var(--line);border-radius:9px;background:#121318;overflow:hidden;margin-top:9px}
+    .catalog-group summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:15px 19px;font-weight:800;list-style:none}
+    .catalog-group summary::-webkit-details-marker{display:none}.catalog-group[open] summary .icon{transform:rotate(180deg)}.catalog-group summary .icon{color:#bcbec9}
+    .catalog-group summary:focus-visible{outline-offset:-4px}
+    .group-note{color:#b1b5c0;margin:0 19px 13px;font-size:.86rem}
+    .price-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 19px;border-top:1px solid #ffffff10}
+    .price-row h4{font-size:.95rem;font-weight:650}.price-row p{font-size:.81rem;color:var(--muted);margin-top:2px}
+    .price-end{gap:18px;flex:none}.amount{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.add{min-width:102px;padding:7px 10px;white-space:nowrap}
+    .add[aria-pressed=true]{color:#ffbd66;border-color:#f59e0b66}
+    .glass{border:1px solid var(--line);border-radius:11px;background:#ffffff08;backdrop-filter:blur(9px);transition:border-color .2s}
+    .pack{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,2.2vw,32px);overflow:hidden;position:relative}
+    .pack h3{margin:17px 0 7px;font-size:1.8rem}.pack p{color:var(--muted);font-size:.91rem;margin-bottom:24px}
+    .pack .amount{font-size:1.22rem;margin-top:auto}.pack .add{margin-top:15px;width:100%}
+    .feature-icon{color:#fc7979;border-color:#e93d403b;background:#dc262616}
+    .calc-layout,.contacts{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+    .controls,.estimate,.contact-card{padding:clamp(20px,2.4vw,34px)}
+    fieldset{padding:0;border:0;min-width:0}fieldset+fieldset{margin-top:24px;padding-top:23px;border-top:1px solid var(--line)}
+    legend,.field-title{font-weight:800;font-size:1.07rem;letter-spacing:-.025em}legend{float:left;width:100%;margin-bottom:12px}legend+*{clear:both}
+    .select,input[type=text],textarea{width:100%;min-width:0;padding:12px 14px;border:1px solid #ffffff32;background:#0e1014;border-radius:6px;color:#f8fafc;font-size:1rem}
+    .select-wrap{position:relative}.select{appearance:none;padding-right:40px}.select-wrap>.icon{position:absolute;right:13px;top:50%;transform:translateY(-50%);pointer-events:none;color:#bcbfc8}
+    .help{margin-top:8px;color:var(--muted);font-size:.82rem}.check-row{display:flex;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid #ffffff12;cursor:pointer}
+    .check-row input{accent-color:var(--red);flex:none;width:17px;height:17px;align-self:start;margin:4px 0 0}.check-row span{flex:1;font-size:.92rem}.check-row strong{font-size:.9rem;white-space:nowrap}
+    .text-link{color:#ffb34e;text-decoration:underline;text-underline-offset:4px;font-size:.9rem}
+    .more{padding:10px 0;margin-top:5px}.estimate{position:sticky;top:calc(var(--header) + 15px);border-top:3px solid var(--red);background:#18191e}
+    .estimate h3{margin-bottom:17px}.estimate dl,.contact-list{display:grid;gap:12px}.estimate dt,.contact-list dt,.form-label{color:var(--muted);font-size:.82rem}.estimate dd{font-size:.92rem;font-weight:700}
+    .estimate-list{padding:15px 0;margin:16px 0 0;border-block:1px solid var(--line);list-style:none}.estimate-list li{display:flex;gap:14px;justify-content:space-between;font-size:.86rem}.estimate-list li+li{margin-top:9px}.estimate-list b{white-space:nowrap}
+    .total{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:5px;margin:17px 0 8px}.total strong{font-size:1.65rem;letter-spacing:-.05em}
+    .estimate .btn{width:100%;margin-top:20px}.brands{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px}
+    .brands span{color:#d8d9e0;font-size:.77rem;letter-spacing:.06em;font-weight:800;background:#17191e;border:1px solid var(--line);border-radius:4px;padding:5px 10px}
+    .gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+    .thumb{aspect-ratio:1.25;position:relative;overflow:hidden;background:#212328;border-radius:7px;border:1px solid var(--line)}
+    .thumb img{height:100%;width:100%;object-fit:cover;transition:transform .3s}.thumb:hover img{transform:scale(1.045)}
+    .ratings{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px}.rating{padding:12px 16px;display:flex;gap:10px;align-items:center;border:1px solid #f59e0b45;border-radius:7px}
+    .gold{color:#ffc15a}.rating small{display:block;color:var(--muted)}.review{padding:22px;display:flex;flex-direction:column}
+    .review blockquote{margin:8px 0 15px;font-weight:600}.review figcaption{font-size:.82rem;color:#b9bdc7;margin-top:auto}.review a{text-decoration:underline;text-underline-offset:3px}
+    .contacts{grid-template-columns:.94fr 1.1fr;align-items:stretch}.contact-card h3{margin-bottom:16px}.contact-list dd{margin-top:2px}
+    .contact-line{gap:8px;flex-wrap:wrap}.contact-line .icon{color:#fb6666}.map{width:100%;min-height:350px;height:100%;border:1px solid var(--line);border-radius:10px;background:#181b20}
+    footer{background:#090a0d;color:#b5b8c2;padding:27px 0 20px;font-size:.82rem}.foot-top{display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--ink);padding-bottom:20px;border-bottom:1px solid var(--line)}
+    .credit{padding-top:16px}.underline{text-decoration:underline;text-underline-offset:3px}
+    dialog{margin:auto;padding:0;width:min(620px,calc(100% - 24px));max-height:calc(100dvh - 28px);overflow:auto;border:1px solid #ffffff39;border-radius:13px;background:#15161b;color:var(--ink);box-shadow:0 24px 80px #0009}
+    dialog::backdrop{background:#040509d9;backdrop-filter:blur(5px)}.booking-inner{padding:24px}.dialog-top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .dialog-top h2{font-size:1.55rem}.dialog-top .icon-btn{margin-left:auto;flex:none}.form-fields{display:grid;gap:16px}.form-fields label{display:block;font-weight:700;font-size:.88rem}.form-fields input{margin-top:6px}
+    .booking-summary{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:.86rem;padding:13px 15px;border:1px solid var(--line);border-radius:6px;background:#0d0e12;margin:7px 0 0;color:#d4d7de}
+    .send-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.wa{background:#25d366;color:#072d18}.max{background:linear-gradient(110deg,#005fcf,#0056ca 50%,#6331ad);color:white}
+    .feedback{margin-top:12px;color:#ffd296;font-size:.9rem}.manual-copy{margin-top:10px;min-height:100px}
+    .viewer{width:min(1040px,calc(100% - 24px));background:#0e0f13}.viewer-inner{padding:12px}
+    .viewer-top,.viewer-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}.viewer-top{margin-bottom:10px}.viewer-top h2{font-size:1.09rem;margin-left:4px}
+    .viewer img{width:100%;height:min(65dvh,680px);object-fit:contain;background:#08090b;border-radius:5px}.viewer-bottom{margin-top:10px}.viewer-caption{font-size:.88rem;text-align:center}.viewer-caption small{display:block;color:var(--muted)}
+    @media(min-width:640px){.booking-inner{padding:32px}}
+    @media(max-width:1190px){.navlinks{display:none}.menu-toggle{display:inline-grid}.menu-panel:not([hidden]){display:grid;position:absolute;right:var(--gutter);top:100%;width:min(350px,calc(100vw - 32px));padding:12px;background:#14151b;border:1px solid #ffffff29;border-radius:0 0 9px 9px;box-shadow:0 18px 36px #0008;overflow:auto;max-height:calc(100dvh - var(--header))}.menu-panel a,.menu-info{padding:10px 12px}.menu-info{border-top:1px solid var(--line);color:#bec0ca;font-size:.84rem}.menu-info span{display:block}.hero-grid{gap:26px}.actions .btn{font-size:.82rem;padding-inline:13px}.trust-item{padding-inline:13px;gap:9px}}
+    @media(max-width:850px){.hero-grid{grid-template-columns:1fr 1fr}.trust-grid{grid-template-columns:1fr 1fr;row-gap:16px}.trust-item:nth-child(3){padding-left:0;border-left:0}.hero-photo{aspect-ratio:.96}.hero-cap{bottom:18px;left:17px}.calc-layout,.contacts{grid-template-columns:1fr}.estimate{position:static}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.showcase{min-height:154px}.packs,.showcases,.reviews{gap:10px}.tile-label{left:12px;bottom:12px}.tile-label strong{font-size:1.09rem}.utility .wrap{gap:13px}}
+    @media(max-width:700px){.hero-grid{grid-template-columns:1fr}.hero-photo{aspect-ratio:1.5}.hero-grid{padding-block:32px}.hero-copy{max-width:580px}.intro{max-width:65ch}.utility .hours{display:none}.brand small{font-size:.68rem}.reviews{grid-template-columns:1fr}.packs{grid-template-columns:1fr}.pack{padding:20px}.pack h3{margin-top:11px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:639px){:root{--header:68px;--gutter:18px}.utility{display:none}.navrow{min-height:66px;gap:8px}.brand{gap:7px}.brand img{width:36px;height:36px}.brand strong{font-size:1.13rem}.head-phone{display:none}.head-actions{gap:7px}.btn-head{font-size:.8rem;min-height:40px;padding:8px 12px}.menu-toggle{width:38px;height:40px}.hero-grid{gap:22px}h1{font-size:clamp(2.55rem,9.7vw,3.5rem);margin-top:16px}.hero-cap span{font-size:.75rem}.actions,.send-grid{display:grid;grid-template-columns:1fr}.actions .btn,.send-grid .btn,.pack .add,.price-end .add,.estimate .btn{width:100%;height:48px}.actions{gap:8px;margin-top:18px}.trust-grid{padding-block:17px;gap:14px 10px}.trust-item,.trust-item:nth-child(2){border:0;padding:0;gap:7px}.trust-icon{width:30px;height:30px}.trust-item strong{font-size:.75rem}.trust-item small{font-size:.72rem}.showcases{grid-template-columns:1fr}.showcase{aspect-ratio:3;min-height:115px}.tile-label strong{font-size:1.15rem}.section-head{margin-bottom:20px}.tabs{gap:6px}.tab{font-size:.8rem;padding:8px 10px}.price-row{align-items:stretch;flex-direction:column;gap:8px;padding:14px}.price-end{align-items:flex-start;flex-direction:column;gap:8px}.catalog-group summary{padding:13px 14px}.group-note{margin-inline:14px}.estimate,.controls,.contact-card{padding:17px}.check-row{gap:7px}.check-row span,.check-row strong{font-size:.83rem}.foot-top{align-items:flex-start;flex-direction:column}.viewer .icon-btn{width:44px;height:44px}.dialog-top .modal-logo{width:34px;height:34px}.dialog-top{gap:8px}.dialog-top h2{font-size:1.35rem}}
+    @media(max-width:365px){.brand small{font-size:.59rem}.head-actions{gap:4px}.navrow{padding-inline:10px}.trust-icon{width:25px;height:25px}.hero-cap{left:12px;bottom:12px}.booking-inner{padding:24px}}
+    .hero-grid>*,.showcases>*,.calc-layout>*,.contacts>*{min-width:0}
+    .showcase{width:100%}
+    .form-fields.space-y-4>:not([hidden])~:not([hidden]){margin-top:0}
+    .length-field{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:12px;font-size:.9rem}
+    .length-field input{width:6em;padding:7px;border:1px solid var(--line);border-radius:5px;background:#0e1014}
+    @media(max-width:390px){.brand small{max-width:99px;line-height:1.25}.navrow{padding-inline:10px}.head-actions{gap:4px}.brand{gap:6px}.btn-head{padding-inline:9px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">К основному содержимому</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-3.5 8.6-8 11-4.5-2.4-8-6-8-11V5z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.7 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.6-4.5 6.4-.9z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4.5" y="2.5" width="15" height="19" rx="2"/><path d="M8 6.5h8v3H8zM8.5 13h1m4.5 0h1m-6.5 4h1m4.5 0h1"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 6 2 2 5-5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 12l2-5 2-1h10l2 1 2 5v6H3zM3 12h18M6 15h2m8 0h2M5 18v2m14-2v2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="m5 3 3-1 3 6-2 2a13 13 0 0 0 5 5l2-2 6 3-1 3c-.5 2-2 3-4 2C10 19 5 14 3 7c-.5-2 0-3 2-4Z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.5 3.5a11.8 11.8 0 0 0-18.6 14L.3 23.4l6.1-1.6A11.8 11.8 0 0 0 20.5 3.5Zm-8.3 18a9.7 9.7 0 0 1-4.9-1.3l-.4-.2-3.6.9.9-3.5-.2-.4a9.8 9.8 0 1 1 8.2 4.5Zm5.4-7.3c-.3-.1-1.8-.9-2.1-1s-.5-.1-.7.2l-.9 1.1c-.2.2-.4.2-.7.1a8 8 0 0 1-3.9-3.5c-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6L9.2 6.6c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.3 3.1a11.6 11.6 0 0 0 5 4.4c.7.3 1.3.5 1.7.6.7.2 1.3.1 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.2.2-1.3 0-.2-.3-.3-.6-.4Z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-13 8L3 21l1.5-4.5a9 9 0 1 1 16.5-5Z"/><path d="M8 12h.1m3.8 0h.1m3.8 0h.1"/></symbol>
+  </svg>
+  <header class="site-head">
+    <div class="utility"><div class="wrap">
+      <a class="utility-item" href="#contacts"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>г. Стерлитамак, ул. Элеваторная, 90</a>
+      <span class="utility-item hours"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Ежедневно 10:00–20:00</span>
+      <a class="utility-item award" href="#reviews">★ 5.0 · Хорошее место 2026</a>
+    </div></div>
+    <div class="wrap navrow">
+      <a class="brand" href="#main"><img data-media="logo" width="44" height="44" alt=""><span><strong>StrToner</strong><small>Автокомплекс · Стерлитамак</small></span></a>
+      <nav class="navlinks" aria-label="Основная навигация">
+        <a href="#services">Услуги и цены</a><a href="#calculator">Калькулятор авто</a><a href="#packages">Комплексы бронирования</a><a href="#work">Наши работы</a><a href="#contacts">Контакты</a>
+      </nav>
+      <div class="head-actions"><a class="head-phone" href="tel:+79173466666">+7 (917) 346-66-66</a><button type="button" class="btn btn-primary btn-head" data-book>Записаться</button>
+        <button type="button" class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="menu-panel" aria-label="Мобильная навигация" hidden>
+      <a href="#services">Услуги и цены</a><a href="#calculator">Калькулятор авто</a><a href="#packages">Комплексы бронирования</a><a href="#work">Наши работы</a><a href="#contacts">Контакты</a>
+      <a href="tel:+79173466666">+7 (917) 346-66-66</a><div class="menu-info"><span>г. Стерлитамак, ул. Элеваторная, 90</span><span>Ежедневно 10:00–20:00</span><span class="gold">★ 5.0 · Хорошее место 2026</span></div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title"><div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="races" aria-hidden="true"></span>Автокомплекс StrToner</div>
+        <h1 id="hero-title"><span class="sr">StrToner — </span><span class="line">Тонирование,</span> <span class="line">бронирование</span> <span class="line hot">и детейлинг</span> <span class="place">в Стерлитамаке</span></h1>
+        <p class="intro">Профессиональная тонировка по ГОСТу, включая сине-фиолетовый и красный Хамелеон 83%. Защита кузова полиуретановой плёнкой 190–250 мкм, 3-фазная полировка, керамика, антидождь Krytex 2.0 и ремонт стёкол полимерами Poly-Lite (США).</p>
+        <div class="actions"><a class="btn btn-primary w-full sm:w-auto" href="#calculator"><svg class="icon" aria-hidden="true"><use href="#i-calc"/></svg>Рассчитать стоимость на авто</a><button class="btn btn-outline w-full sm:w-auto" type="button" data-book><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Записаться на сервис</button></div>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-photo"><img data-media="hero" width="1280" height="959" fetchpriority="high" alt="Чёрный Mercedes-Benz G-Class перед студией StrToner на Элеваторной улице">
+          <span class="photo-tag"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg>Mercedes-Benz G-Class</span><button class="enlarge" type="button" data-zoom="0" aria-label="Увеличить фото Mercedes-Benz G-Class"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+        </div><figcaption class="hero-cap"><strong>Бронирование полиуретаном 190–250 мкм</strong><span>Защита от сколов на 5–10 лет</span></figcaption>
+      </figure>
+    </div></section>
+    <div class="trust"><div class="wrap trust-grid">
+      <a class="trust-item" href="#reviews"><span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span><strong>5.0 в 2ГИС</strong><small>384 оценки</small></span></a>
+      <a class="trust-item" href="#reviews"><span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span><strong>5.0 на Яндекс Картах</strong><small>Хорошее место 2026</small></span></a>
+      <div class="trust-item"><span class="trust-icon red"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span><strong>Оригинальные плёнки</strong><small>США и Кореи</small></span></div>
+      <div class="trust-item"><span class="trust-icon red"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span><strong>Гарантия</strong><small>На материалы и работу</small></span></div>
+    </div></div>
+    <section class="section" id="services" aria-labelledby="services-title"><div class="wrap">
+      <div class="section-head"><h2 id="services-title">Услуги и цены</h2></div>
+      <div class="showcases">
+        <button type="button" class="showcase" data-category="tint"><img data-media="tinting" loading="lazy" decoding="async" alt="Кроссовер с сине-фиолетовой плёнкой Хамелеон"><span class="tile-label"><strong>Тонирование</strong><small>Классические и атермальные плёнки</small></span></button>
+        <button type="button" class="showcase" data-category="ppf"><img data-media="ppf" loading="lazy" decoding="async" alt="Чёрный Mercedes-AMG GLE в студии"><span class="tile-label"><strong>Бронирование PPF</strong><small>Полиуретановая защита кузова и оптики</small></span></button>
+        <button type="button" class="showcase" data-category="detail"><img data-media="interior" loading="lazy" decoding="async" alt="Работы по тепло- и шумоизоляции потолка автомобиля"><span class="tile-label"><strong>Детейлинг и защита</strong><small>Кузов, стёкла и салон</small></span></button>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Категории прайс-листа" id="price-tabs"></div>
+      <div id="catalog" role="tabpanel"></div>
+    </div></section>
+    <section class="section alt" id="packages" aria-labelledby="packs-title"><div class="wrap">
+      <div class="section-head"><h2 id="packs-title">Комплексы бронирования</h2><p>Полиуретан Quantum и Shadow Guard толщиной 190–250 мкм. Выберите зоны кузова, которым нужна защита.</p></div>
+      <div id="package-list" class="packs"></div>
+    </div></section>
+    <section class="section" id="calculator" aria-labelledby="calc-title"><div class="wrap">
+      <div class="section-head"><h2 id="calc-title">Калькулятор стоимости</h2><p>Выберите автомобиль, плёнку и услуги. Готовый расчёт можно отправить мастеру при записи.</p></div>
+      <div class="calc-layout">
+        <div class="glass controls">
+          <fieldset><legend>1. Класс автомобиля</legend><div class="select-wrap"><select class="select" id="car-class" aria-label="Класс автомобиля"></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></div></fieldset>
+          <fieldset><legend>2. Класс плёнки</legend><div class="select-wrap"><select class="select" id="film-tier" aria-label="Класс плёнки"></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></div><p class="help" id="film-help"></p></fieldset>
+          <fieldset><legend>3. Выберите нужные услуги</legend><div id="calc-services"></div><button type="button" class="text-link more" id="more-services" aria-expanded="false" aria-controls="extra-services">Другие услуги из прайса</button><div id="extra-services" hidden></div></fieldset>
+        </div>
+        <aside class="glass estimate" aria-labelledby="estimate-title"><h3 id="estimate-title">Ваш расчёт</h3>
+          <dl><div><dt>Класс автомобиля</dt><dd id="estimate-car"></dd></div><div><dt>Класс плёнки</dt><dd id="estimate-film"></dd></div></dl>
+          <ul class="estimate-list" id="estimate-list"></ul><div class="total"><span>Итого ориентировочно</span><strong id="total" aria-live="polite" aria-atomic="true">0 ₽</strong></div>
+          <p class="help">Точная стоимость зависит от марки/модели автомобиля и фиксируется мастером перед началом работ.</p>
+          <button type="button" class="btn btn-primary w-full" data-book>Перенести расчёт в заявку</button>
+        </aside>
+      </div>
+    </div></section>
+    <section class="section alt" id="work" aria-labelledby="work-title"><div class="wrap">
+      <div class="section-head"><h2 id="work-title">Наши работы</h2><p>Автомобили в студии и после выдачи. В работе используем оригинальные плёнки, полимеры и защитные составы.</p></div>
+      <div class="brands" aria-label="Марки материалов"><span>LLUMAR</span><span>XPEL</span><span>SUNTEK</span><span>QUANTUM</span><span>SHADOW GUARD</span><span>SOLARNEX</span><span>KRYTEX 2.0</span><span>KOCH CHEMIE</span><span>POLY-LITE</span></div><div class="gallery" id="gallery"></div>
+    </div></section>
+    <section class="section" id="reviews" aria-labelledby="reviews-title"><div class="wrap">
+      <div class="section-head"><h2 id="reviews-title">Отзывы клиентов</h2></div>
+      <div class="ratings"><a class="rating" href="https://2gis.ru/sterlitamak/search/StrToner%20Элеваторная%2090" target="_blank" rel="noopener"><strong class="gold">★ 5.0 / 5</strong><span>в 2ГИС<small>384 оценки</small></span></a><a class="rating" href="https://yandex.ru/maps/org/strtoner/111725996519/reviews/" target="_blank" rel="noopener"><strong class="gold">★ 5.0 / 5</strong><span>на Яндекс Картах<small>151 оценка · Хорошее место 2026</small></span></a></div>
+      <div class="reviews">
+        <figure class="review glass"><h3>Тонирование</h3><blockquote>«Плёнка отличного качества, нигде не отслаивается».</blockquote><figcaption>Алия · <a target="_blank" rel="noopener" href="https://yandex.ru/maps/org/strtoner/111725996519/reviews/">Яндекс Карты</a></figcaption></figure>
+        <figure class="review glass"><h3>Оклейка крыши</h3><blockquote>«Проконсультировали и оставили машину в тёплом боксе на ночь».</blockquote><figcaption>Илья Ф. · <a target="_blank" rel="noopener" href="https://yandex.ru/maps/org/strtoner/111725996519/reviews/">Яндекс Карты</a></figcaption></figure>
+        <figure class="review glass"><h3>Защита кузова</h3><blockquote>«После монтажа через 2 недели провели финальную коррекцию. Пленка держится хорошо».</blockquote><figcaption>Рафис А. · <a target="_blank" rel="noopener" href="https://yandex.ru/maps/org/strtoner/111725996519/reviews/">Яндекс Карты</a></figcaption></figure>
+      </div>
+    </div></section>
+    <section class="section alt" id="contacts" aria-labelledby="contacts-title"><div class="wrap">
+      <div class="section-head"><h2 id="contacts-title">Контакты</h2></div>
+      <div class="contacts"><div class="contact-card glass"><h3>Автокомплекс StrToner</h3><dl class="contact-list">
+        <div><dt>Адрес</dt><dd>Республика Башкортостан, г. Стерлитамак, ул. Элеваторная, 90</dd><dd class="help">350 м от Башкирского драматического театра. У студии есть парковка.</dd></div>
+        <div><dt>Часы работы</dt><dd>Ежедневно с 10:00 до 20:00, по предварительной записи</dd></div>
+        <div><dt>Телефон</dt><dd><a class="contact-line" href="tel:+79173466666"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><strong>+7 (917) 346-66-66</strong></a></dd></div>
+        <div><dt>Написать в студию</dt><dd class="contact-line"><a class="text-link" href="https://vk.ru/strtoner102" target="_blank" rel="noopener">ВКонтакте</a> · <a class="text-link" data-max-link target="_blank" rel="noopener">Мессенджер MAX</a></dd></div>
+        <div><dt>Владелец</dt><dd>ИП Чекрыгин Н.П.</dd></div>
+      </dl><div class="actions"><a class="btn btn-primary" href="https://yandex.ru/maps/?rtext=~53.634451%2C55.939367&amp;rtt=auto&amp;ruri=~ymapsbm1%3A%2F%2Forg%3Foid%3D111725996519" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Построить маршрут</a></div></div>
+      <iframe class="map" src="https://yandex.ru/map-widget/v1/?ol=biz&amp;oid=111725996519&amp;z=17&amp;lang=ru_RU" title="Яндекс Карты — StrToner, Стерлитамак, Элеваторная, 90" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><div class="foot-top"><a class="brand" href="#main"><img data-media="logo" loading="lazy" width="44" height="44" alt=""><span><strong>StrToner</strong><small>Автокомплекс · Стерлитамак</small></span></a><span>Автокомплекс StrToner (ИП Чекрыгин Н.П.)</span></div>
+    <p class="credit">Разработка сайта: <a href="https://web-dev-02.github.io/site/" target="_blank" rel="noopener" class="underline hover:text-amber-400 transition">Игорь Казаков</a></p>
+  </div></footer>
+  <dialog id="booking" aria-labelledby="booking-title"><div class="booking-inner p-6 sm:p-8">
+    <div class="dialog-top"><img data-media="logo" class="modal-logo" alt=""><h2 id="booking-title">Запись в StrToner</h2><button class="icon-btn" type="button" data-close aria-label="Закрыть заявку"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <form id="booking-form"><div class="form-fields space-y-4">
+      <label for="client-name">Ваше имя<input id="client-name" name="client" type="text" autocomplete="given-name" maxlength="100" required></label>
+      <label for="client-car">Марка и модель авто<input id="client-car" name="vehicle" type="text" placeholder="Например, Toyota Camry или Geely Monjaro" maxlength="140" required></label>
+      <label for="client-time">Удобный день и время записи<input id="client-time" name="schedule" type="text" placeholder="Например, в субботу после 14:00" maxlength="140" required></label>
+      <div><strong class="field-title">Ваш расчёт</strong><div id="booking-summary" class="booking-summary"></div></div>
+    </div><div class="send-grid sm:grid-cols-2"><button type="submit" class="btn wa w-full" name="messenger" value="wa"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>В WhatsApp</button>
+      <button type="submit" class="btn max w-full" name="messenger" value="max"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>В мессенджер MAX</button></div>
+      <p class="feedback" id="booking-status" role="status" hidden></p><textarea id="manual-copy" class="manual-copy" aria-label="Текст заявки для копирования" readonly hidden></textarea>
+    </form>
+  </div></dialog>
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title"><div class="viewer-inner">
+    <div class="viewer-top"><h2 id="viewer-title">Наши работы</h2><button type="button" class="icon-btn" data-close aria-label="Закрыть фото"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <img id="viewer-image" alt=""><div class="viewer-bottom"><button class="icon-btn" type="button" id="prev" aria-label="Предыдущее фото"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button><div class="viewer-caption" aria-live="polite"><span id="viewer-caption"></span><small id="viewer-count"></small></div><button type="button" class="icon-btn" id="next" aria-label="Следующее фото"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button></div>
+  </div></dialog>
+  <script>
+    const STRTONER_MEDIA = {
+      logo: 'logo', hero: '1', tinting: '10', ppf: '6', interior: '3',
+      gallery: ['1', '2', '6', '10', '5', '9', '7', '4', '8', '3']
+    };
+    const MAX_URL = 'https://max.ru/u/f9LHodD0cOKV3gjMBpXsOAa2sAVCdsqkltUQHUK-_9SWsEsw-3GPAtwEw3c';
+    const galleryCaptions = {
+      '1': 'Mercedes-Benz G-Class у студии StrToner',
+      '2': 'Белый Mercedes-Benz в боксе StrToner',
+      '3': 'Тепло- и шумоизоляция потолка автомобиля',
+      '4': 'Задняя полусфера белого хэтчбека',
+      '5': 'Белая Audi в студии, вид спереди',
+      '6': 'Mercedes-AMG GLE в студии StrToner',
+      '7': 'Белый BMW на зимней парковке',
+      '8': 'Автомобиль у въезда в StrToner',
+      '9': 'Чёрная Audi в детейлинг-боксе',
+      '10': 'Сине-фиолетовый Хамелеон 83% на кроссовере'
+    };
+    const imageExtensions = ['.jpg', '.jpeg', '.png', '.webp'];
+    const resolvedImages = new Map();
+    const fallbackImage = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210"><rect width="320" height="210" rx="10" fill="#17191e"/><g fill="none" stroke="#adb1bc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m75 120 12-29 12-10h78l24 23 30 9 10 16v9h-18m-33 0h-70m-33 0H75v-18Zm18-21h96"/><circle cx="103" cy="135" r="13"/><circle cx="207" cy="135" r="13"/></g></svg>'
+    );
+    function resolveLocalImage(baseName, imgElement) {
+      let index = 0;
+      const cached = resolvedImages.get(baseName);
+      function tryNext() {
+        if (index >= imageExtensions.length) {
+          imgElement.onerror = null;
+          imgElement.onload = null;
+          imgElement.src = fallbackImage;
+          return;
+        }
+        const ext = imageExtensions[index++];
+        const path = `./${encodeURI(baseName)}${ext}`;
+        imgElement.onload = () => resolvedImages.set(baseName, path);
+        imgElement.src = path;
+      }
+      imgElement.onerror = tryNext;
+      if (cached) {
+        imgElement.onload = null;
+        imgElement.src = cached;
+      } else {
+        tryNext();
+      }
+    }
+
+    const byId = id => document.getElementById(id);
+    const rubles = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
+    const money = value => rubles.format(value) + ' ₽';
+    const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+    const groups = [
+      { id: 'tint', tab: 'Тонирование (7)', title: 'Тонирование и ремонт стёкол', note: 'Solarnex, Quantum, NDFOS, Sun Control, Shadow Guard, Xpel, Llumar, SunTek, Solar Gard. Для соответствия ГОСТу учитывается светопропускание стекла вместе с плёнкой.' },
+      { id: 'ppf', tab: 'Бронирование PPF', title: 'Бронирование кузова и оптики', note: 'Полиуретановые плёнки Quantum и Shadow Guard толщиной 190–250 мкм.' },
+      { id: 'detail', tab: 'Детейлинг и защита', title: 'Детейлинг, полировка и защита', note: 'Восстановление лакокрасочного покрытия, обработка стёкол и уход за салоном.' },
+      { id: 'cut', tab: 'Плёнки в отрез', title: 'Продажа плёнок в отрез', note: 'Тонировочные и атермальные плёнки метражом.' }
+    ];
+    // Each price line points to a selectable item, including variants within the same service.
+    const catalog = {
+      tint: [
+        { name: 'Тонировка задней полусферы (полукруга)', items: [{ id: 'rear', price: 4500 }] },
+        { name: 'Тонировка лобового стекла', items: [{ id: 'wind', price: 2500, calcName: 'Тонировка лобового стекла (классика)' }] },
+        { name: 'Тонировка боковых стёкол', items: [{ id: 'sides', price: 2000 }] },
+        { name: 'Тонировка автомобильных форточек', items: [{ id: 'vents', price: 500 }] },
+        { name: 'Тонировка сине-фиолетовым Хамелеоном 83%', note: 'Атермальная плёнка для тонирования по ГОСТу.', items: [
+          { id: 'chameleon', price: 4500, calcName: 'Хамелеон 83% по ГОСТу — сине-фиолетовый' },
+          { id: 'chameleon-wind', price: 8000, variant: 'Лобовое стекло', exact: true }
+        ] },
+        { name: 'Тонировка красным Хамелеоном 83%', note: 'Красный оттенок атермальной плёнки для тонирования по ГОСТу.', items: [{ id: 'chameleon-red', price: 4500 }] },
+        { name: 'Ремонт сколов и трещин', note: 'Американские полимеры Poly-Lite.', items: [
+          { id: 'chip', price: 1000, variant: 'Ремонт скола', pricing: 'unit' },
+          { id: 'crack', price: 50, variant: 'Ремонт трещины', unit: 'см', pricing: 'unit', exact: true }
+        ] }
+      ],
+      ppf: [
+        { name: 'Комплекс Standard', note: 'Треть капота и передних крыльев, полоса на крышу, стойки у лобового стекла, фары и зоны под ручками.', items: [{ id: 'standard', price: 30000 }] },
+        { name: 'Комплекс Lux', note: 'Передняя часть автомобиля полностью и дополнительные зоны риска.', items: [{ id: 'lux', price: 80000 }] },
+        { name: 'Комплекс Premium', note: 'Полная оклейка кузова автомобиля полиуретановой плёнкой.', items: [{ id: 'premium', price: 180000 }] },
+        { name: 'Бронирование капота целиком', note: 'Полиуретан толщиной 190–250 мкм.', items: [{ id: 'hood', price: 16000 }] },
+        { name: 'Бронирование фар фотохромной плёнкой', note: 'Темнеет днём от ультрафиолета, прозрачна ночью.', items: [{ id: 'photo-optics', price: 5500 }] },
+        { name: 'Бронирование оптики полиуретаном', note: 'Стоимость за две фары.', items: [{ id: 'optics', price: 4000, calcName: 'Бронирование фар полиуретаном (2 шт.)' }] },
+        { name: 'Защита зоны под ручками', items: [{ id: 'handles', price: 2000 }] }
+      ],
+      detail: [
+        { name: 'Восстановительная 3-фазная полировка кузова', note: 'Очистка от битума и вкраплений. Составы Koch Chemie, 3D и Farecla.', items: [{ id: 'polish', price: 14000 }] },
+        { name: 'Полировка фар / локальная полировка', items: [{ id: 'local-polish', price: 1000 }] },
+        { name: 'Нанесение защитных составов', note: 'Цена за один слой в комплексе с полировкой кузова.', items: [
+          { id: 'ceramic', price: 4500, variant: 'Керамика', unit: 'слой' },
+          { id: 'glass', price: 3000, variant: 'Жидкое стекло', unit: 'слой' },
+          { id: 'wax', price: 2000, variant: 'Твёрдый воск', unit: 'слой' }
+        ] },
+        { name: 'Антидождь Krytex Mega Glass 2.0', note: 'Защита от воды, грязи и наледи на 6–9 месяцев.', items: [
+          { id: 'rain-front', price: 2500, variant: 'Лобовое стекло' },
+          { id: 'rain-sides', price: 4500, variant: 'Лобовое, боковые стёкла и зеркала' },
+          { id: 'rain-all', price: 8000, variant: 'Все стёкла в круг' }
+        ] },
+        { name: 'Озон-дезинфекция салона и вентиляции', note: 'Озонатор Shine System OZON-10000.', items: [{ id: 'ozone', price: 1000 }] }
+      ],
+      cut: [
+        { name: 'Тонировочные и атермальные плёнки в отрез', note: 'Solarnex, NDFOS, Sun Control, Llumar ATR, Solar Gard Инфинити, чёрная атермалка 80% и Хамелеон. Стоимость зависит от материала и длины отреза.', items: [{ id: 'cut-film', price: 800, pricing: 'unit' }] }
+      ]
+    };
+    const cars = [
+      { label: 'Седан / Хэтчбек (B / C класс)', factor: 1 },
+      { label: 'Бизнес-седан / Универсал (D / E класс)', factor: 1.15 },
+      { label: 'Кроссовер / Внедорожник / Минивэн', factor: 1.25 }
+    ];
+    const tiers = [
+      { label: 'Стандарт', brands: 'Solarnex / NDFOS / Sun Control / Shadow Guard', factor: 1 },
+      { label: 'Премиум США', brands: 'Llumar / Xpel / SunTek / Quantum', factor: 1.2 }
+    ];
+    const mainIds = ['rear', 'sides', 'wind', 'chameleon', 'chameleon-red', 'optics', 'photo-optics', 'hood', 'standard', 'lux', 'rain-front', 'rain-sides', 'polish', 'ceramic', 'ozone'];
+    const items = new Map();
+    for (const [group, entries] of Object.entries(catalog)) {
+      for (const entry of entries) {
+        for (const item of entry.items) {
+          let name = item.calcName || entry.name;
+          if (item.variant) name = entry.name + ' — ' + item.variant.toLowerCase();
+          if (item.unit === 'слой') name = item.variant + ' (1 слой, в комплексе с полировкой)';
+          if (item.unit === 'см') name = 'Ремонт трещины Poly-Lite';
+          items.set(item.id, { ...item, name, group, film: (group === 'tint' || group === 'ppf') && item.pricing !== 'unit' });
+        }
+      }
+    }
+    const selected = new Set();
+    let activeTab = 'all';
+    let crackLength = 1;
+    const car = () => cars[byId('car-class').selectedIndex];
+    const tier = () => tiers[byId('film-tier').selectedIndex];
+    const filmLabel = () => tier().label + ' (' + tier().brands + ')';
+    function estimatePrice(item) {
+      const carFactor = item.pricing === 'unit' ? 1 : car().factor;
+      const materialFactor = item.film ? tier().factor : 1;
+      const quantity = item.id === 'crack' ? crackLength : 1;
+      return Math.round(item.price * carFactor * materialFactor * quantity);
+    }
+    function displayName(item) {
+      return item.id === 'crack' ? item.name + ' (' + crackLength + ' см)' : item.name;
+    }
+    function basePrice(item) {
+      const unit = item.unit === 'см' ? ' / 1 см' : item.unit === 'слой' ? ' / слой' : '';
+      return (item.exact ? '' : 'от ') + money(item.price) + unit;
+    }
+    function addButton(id) {
+      return `<button class="add" type="button" data-add="${id}" aria-pressed="false">+ В расчёт</button>`;
+    }
+    function priceRow(entry) {
+      const lines = entry.items.map((item, index) => {
+        const title = index === 0 ? '<h4>' + entry.name + '</h4>' : '';
+        const note = index === 0 && entry.note ? '<p>' + entry.note + '</p>' : '';
+        const variant = item.variant ? '<p><b>' + item.variant + '</b></p>' : '';
+        return `<div class="price-row"><div>${title}${note}${variant}</div><div class="price-end"><span class="amount">${basePrice(item)}</span>${addButton(item.id)}</div></div>`;
+      });
+      return '<div>' + lines.join('') + '</div>';
+    }
+    function syncAddButtons() {
+      document.querySelectorAll('[data-add]').forEach(button => {
+        const id = button.dataset.add;
+        const on = selected.has(id);
+        button.textContent = on ? '✓ В расчёте' : '+ В расчёт';
+        button.setAttribute('aria-pressed', String(on));
+        button.setAttribute('aria-label', (on ? 'Убрать из расчёта — ' : 'Добавить в расчёт — ') + items.get(id).name);
+      });
+    }
+    const tabs = [{ id: 'all', tab: 'Все услуги' }, ...groups];
+    byId('price-tabs').innerHTML = tabs.map(group =>
+      `<button class="tab" id="tab-${group.id}" data-tab="${group.id}" role="tab" type="button" aria-controls="catalog">${group.tab}</button>`
+    ).join('');
+    function showTab(id) {
+      activeTab = id;
+      document.querySelectorAll('[data-tab]').forEach(button => {
+        const current = button.dataset.tab === id;
+        button.setAttribute('aria-selected', String(current));
+        button.tabIndex = current ? 0 : -1;
+      });
+      byId('catalog').setAttribute('aria-labelledby', 'tab-' + id);
+      byId('catalog').innerHTML = groups.filter(group => id === 'all' || group.id === id).map(group =>
+        `<details class="catalog-group" ${id !== 'all' || group.id === 'tint' ? 'open' : ''}><summary>${group.title}${icon('down')}</summary><p class="group-note">${group.note}</p>${catalog[group.id].map(priceRow).join('')}</details>`
+      ).join('');
+      syncAddButtons();
+    }
+    byId('price-tabs').addEventListener('keydown', event => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      let index = tabs.findIndex(tab => tab.id === activeTab);
+      if (step) index = (index + step + tabs.length) % tabs.length;
+      else if (event.key === 'Home') index = 0;
+      else if (event.key === 'End') index = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      showTab(tabs[index].id);
+      byId('tab-' + activeTab).focus();
+    });
+    byId('package-list').innerHTML = catalog.ppf.slice(0, 3).map((pack, index) => {
+      const item = pack.items[0];
+      return `<article class="pack glass"><span class="feature-icon">${icon(['shield','layers','car'][index])}</span><h3>${pack.name.replace('Комплекс ', '')}</h3><p>${pack.note}</p><strong class="amount">${basePrice(item)}</strong>${addButton(item.id)}</article>`;
+    }).join('');
+    cars.forEach((value, i) => byId('car-class').add(new Option(value.label, i)));
+    tiers.forEach((value, i) => byId('film-tier').add(new Option(value.label + ' (' + value.brands + ')', i)));
+    function checkboxRow(id) {
+      const item = items.get(id);
+      return `<label class="check-row"><input type="checkbox" data-service="${id}"><span>${item.name}</span><strong data-price="${id}"></strong></label>`;
+    }
+    byId('calc-services').innerHTML = mainIds.map(checkboxRow).join('');
+    byId('extra-services').innerHTML = [...items.keys()].filter(id => !mainIds.includes(id)).map(checkboxRow).join('') +
+      '<label class="length-field" id="length-label" hidden>Длина трещины, см <input id="crack-length" type="number" min="1" step="1" value="1"></label>';
+    function showExtras(open) {
+      byId('extra-services').hidden = !open;
+      byId('more-services').setAttribute('aria-expanded', String(open));
+      byId('more-services').textContent = open ? 'Свернуть другие услуги' : 'Другие услуги из прайса';
+    }
+    byId('more-services').addEventListener('click', () => showExtras(byId('extra-services').hidden));
+    const totalPrice = () => [...selected].reduce((sum, id) => sum + estimatePrice(items.get(id)), 0);
+    function calculationSummary() {
+      const lines = ['Класс автомобиля: ' + car().label, 'Плёнка: ' + filmLabel(), 'Услуги:'];
+      for (const id of selected) {
+        const item = items.get(id);
+        lines.push('• ' + displayName(item) + ' — ' + money(estimatePrice(item)));
+      }
+      if (!selected.size) lines.push('Подбор услуг с мастером');
+      lines.push('Итого ориентировочно: ' + money(totalPrice()));
+      return lines.join('\n');
+    }
+    function updateEstimate() {
+      byId('estimate-car').textContent = car().label;
+      byId('estimate-film').textContent = filmLabel();
+      byId('film-help').textContent = tier().brands + '. Премиум-плёнка добавляет 20% к стоимости тонирования и бронирования.';
+      byId('estimate-list').innerHTML = selected.size ? [...selected].map(id => {
+        const item = items.get(id);
+        return `<li><span>${displayName(item)}</span><b>${money(estimatePrice(item))}</b></li>`;
+      }).join('') : '<li class="muted">Услуги пока не выбраны</li>';
+      byId('total').textContent = money(totalPrice());
+      document.querySelectorAll('[data-service]').forEach(input => { input.checked = selected.has(input.dataset.service); });
+      document.querySelectorAll('[data-price]').forEach(el => { el.textContent = money(estimatePrice(items.get(el.dataset.price))); });
+      byId('length-label').hidden = !selected.has('crack');
+      byId('booking-summary').textContent = calculationSummary();
+      syncAddButtons();
+    }
+    function toggleItem(id, on) {
+      if (on) selected.add(id);
+      else selected.delete(id);
+      if (on && !mainIds.includes(id)) showExtras(true);
+      updateEstimate();
+    }
+    byId('calculator').addEventListener('change', event => {
+      if (event.target.matches('[data-service]')) {
+        toggleItem(event.target.dataset.service, event.target.checked);
+      } else if (event.target.matches('#car-class, #film-tier')) {
+        updateEstimate();
+      }
+    });
+    byId('crack-length').addEventListener('input', event => {
+      if (event.target.value && event.target.validity.valid) {
+        crackLength = event.target.valueAsNumber;
+        updateEstimate();
+      }
+    });
+    byId('crack-length').addEventListener('change', event => { event.target.value = crackLength; });
+
+    document.querySelectorAll('[data-media]').forEach(img => resolveLocalImage(STRTONER_MEDIA[img.dataset.media], img));
+    STRTONER_MEDIA.gallery.forEach((baseName, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'thumb';
+      button.dataset.zoom = index;
+      button.setAttribute('aria-label', 'Увеличить фото — ' + galleryCaptions[baseName]);
+      const image = new Image();
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.alt = galleryCaptions[baseName];
+      button.append(image);
+      byId('gallery').append(button);
+      resolveLocalImage(baseName, image);
+    });
+    const viewer = byId('viewer');
+    let activePhoto = 0;
+    function setPhoto(index) {
+      const photos = STRTONER_MEDIA.gallery;
+      activePhoto = (index + photos.length) % photos.length;
+      const base = photos[activePhoto];
+      const caption = galleryCaptions[base];
+      const image = byId('viewer-image');
+      image.alt = caption;
+      resolveLocalImage(base, image);
+      byId('viewer-caption').textContent = caption;
+      byId('viewer-count').textContent = (activePhoto + 1) + ' из ' + photos.length;
+    }
+    byId('prev').addEventListener('click', () => setPhoto(activePhoto - 1));
+    byId('next').addEventListener('click', () => setPhoto(activePhoto + 1));
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        setPhoto(activePhoto + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+    const menuButton = document.querySelector('.menu-toggle');
+    const mobileMenu = byId('mobile-menu');
+    function setMenu(open) {
+      mobileMenu.hidden = !open;
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      menuButton.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
+    }
+    menuButton.addEventListener('click', () => setMenu(mobileMenu.hidden));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !mobileMenu.hidden) {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+    matchMedia('(min-width:1191px)').addEventListener('change', () => setMenu(false));
+    const booking = byId('booking');
+    const status = byId('booking-status');
+    const manualCopy = byId('manual-copy');
+    function openDialog(dialog) {
+      setMenu(false);
+      dialog.showModal();
+      document.body.classList.add('modal-open');
+      dialog.scrollTop = 0;
+    }
+    document.querySelectorAll('dialog').forEach(dialog => {
+      dialog.addEventListener('close', () => document.body.classList.remove('modal-open'));
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+      });
+    });
+    document.addEventListener('click', event => {
+      const target = event.target;
+      if (!mobileMenu.hidden && !menuButton.contains(target) && (!mobileMenu.contains(target) || target.closest('a'))) setMenu(false);
+      const button = target.closest('button');
+      if (!button) return;
+      if (button.hasAttribute('data-book')) {
+        status.hidden = true;
+        manualCopy.hidden = true;
+        byId('booking-summary').textContent = calculationSummary();
+        openDialog(booking);
+        byId('client-name').focus({ preventScroll: true });
+      } else if (button.hasAttribute('data-zoom')) {
+        setPhoto(Number(button.dataset.zoom));
+        openDialog(viewer);
+      } else if (button.hasAttribute('data-close')) {
+        button.closest('dialog').close();
+      } else if (button.dataset.add) {
+        toggleItem(button.dataset.add, !selected.has(button.dataset.add));
+      } else if (button.dataset.tab) {
+        showTab(button.dataset.tab);
+      } else if (button.dataset.category) {
+        showTab(button.dataset.category);
+        byId('tab-' + activeTab).focus({ preventScroll: true });
+        byId('price-tabs').scrollIntoView({ block: 'start' });
+      }
+    });
+    document.querySelectorAll('[data-max-link]').forEach(link => { link.href = MAX_URL; });
+    function legacyCopy(message) {
+      // The fallback must be inside the open modal to receive focus.
+      manualCopy.value = message;
+      manualCopy.hidden = false;
+      manualCopy.focus({ preventScroll: true });
+      manualCopy.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch { /* Manual selection stays available. */ }
+      manualCopy.hidden = copied;
+      return copied;
+    }
+    async function copyBooking(message) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(message);
+          return true;
+        } catch { /* Some browsers permit only the selection-based copy operation. */ }
+      }
+      return legacyCopy(message);
+    }
+    byId('booking-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const fields = [byId('client-name'), byId('client-car'), byId('client-time')];
+      fields.forEach(input => { input.value = input.value.trim(); });
+      if (!form.reportValidity()) return;
+      const message = [
+        'Автокомплекс StrToner, Стерлитамак', 'Здравствуйте! Хочу записаться на сервис.',
+        '', 'Имя: ' + fields[0].value, 'Автомобиль: ' + fields[1].value,
+        'Удобный день и время: ' + fields[2].value, '', calculationSummary()
+      ].join('\n');
+      manualCopy.hidden = true;
+      status.hidden = true;
+      if (event.submitter?.value !== 'max') {
+        window.open('https://wa.me/79173466666?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
+        return;
+      }
+      const copying = copyBooking(message);
+      // Open the chat while the click still grants permission to open a new tab.
+      window.open(MAX_URL, '_blank', 'noopener,noreferrer');
+      const copied = await copying;
+      status.textContent = copied ? 'Текст заявки скопирован! Вставьте его в открывшемся чате StrToner в MAX' :
+        'Скопируйте выделенный текст заявки и вставьте его в чат StrToner в MAX.';
+      status.hidden = false;
+      if (copied) form.querySelector('[value="max"]').focus({ preventScroll: true });
+    });
+    showTab('all');
+    updateEstimate();
+  </script>
+</body>
+</html>
